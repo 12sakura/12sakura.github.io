@@ -1,6 +1,6 @@
 # 罗哲的个人主页
 
-这是罗哲的个人主页，用来放在 GitHub Pages 上。打开后是一页英文静态网页。窗口变宽时页面会跟着变宽，最宽大约 1500 像素，左右留一条适中的空白。顶部可以在 Home 和 Publications 之间切换。Home 是个人介绍、教育和动态；Publications 只放论文。不需要安装任何软件，浏览器直接就能看。左侧头像用的是 `portrait.png`。
+这是罗哲的个人主页，用来放在 GitHub Pages 上。打开后是一页英文静态网页。窗口变宽时页面会跟着变宽，最宽大约 1500 像素，左右留一条适中的空白。顶部可以在 Home 和 Publications 之间切换。Home 是个人介绍、教育和动态；Publications 只放论文。不需要安装任何软件，浏览器直接就能看。左侧头像用的是 `portrait.jpg`。
 
 页面风格参考桌面上的 `luozhe-homepage.html`：浅色纸感背景、衬线标题、左侧资料卡、右侧论文列表。
 
@@ -24,7 +24,7 @@
 | --- | --- |
 | `index.html` | 整站页面。文字、样式、滚动高亮都在这一个文件里 |
 | `favicon.svg` | 浏览器标签上的小图标 |
-| `portrait.png` | 左侧头像照片 |
+| `portrait.jpg` | 左侧头像照片 |
 | `.nojekyll` | 告诉 GitHub 不要用 Jekyll 处理这个仓库，避免静态页被改坏 |
 | `README.md` | 这份说明 |
 
@@ -53,7 +53,7 @@ https://12sakura.github.io
 
 ```bash
 git init
-git add index.html favicon.svg portrait.png .nojekyll README.md
+git add index.html favicon.svg portrait.jpg .nojekyll README.md
 git commit -m "发布个人主页"
 git branch -M main
 git remote add origin https://github.com/12sakura/12sakura.github.io.git
@@ -83,7 +83,7 @@ git push -u origin main
 改完后重新执行：
 
 ```bash
-git add index.html
+git add index.html portrait.jpg
 git commit -m "更新主页内容"
 git push
 ```
