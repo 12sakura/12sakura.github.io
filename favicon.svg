@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <rect width="32" height="32" rx="6" fill="#f7f6f2"/>
+  <rect x="4.5" y="4.5" width="23" height="23" rx="2" fill="none" stroke="#d4cfc6" stroke-width="1"/>
+  <text x="16" y="21.5" text-anchor="middle" font-size="15" font-family="Georgia, 'Songti SC', serif" fill="#8d3b28">哲</text>
+</svg>

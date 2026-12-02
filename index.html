@@ -1,0 +1,705 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Zhe Luo · AI-Generated Text Detection</title>
+  <meta name="description" content="Homepage of Zhe Luo, a Ph.D. student at Sun Yat-sen University working on AI-generated text detection. His master's research was on action recognition in computer vision." />
+  <meta name="author" content="Zhe Luo" />
+  <meta name="theme-color" content="#f7f6f2" />
+  <meta property="og:title" content="Zhe Luo · AI-Generated Text Detection" />
+  <meta property="og:description" content="Homepage of Zhe Luo, a Ph.D. student at Sun Yat-sen University working on AI-generated text detection. His master's research was on action recognition in computer vision." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="en_US" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <style>
+    :root {
+      --bg:            oklch(0.981 0.0015 90);
+      --surface:       oklch(1 0 0);
+      --surface-2:     oklch(0.963 0.004 82);
+      --fg:            oklch(0.225 0.012 60);
+      --muted:         oklch(0.495 0.012 60);
+      --border:        oklch(0.908 0.005 80);
+      --border-strong: oklch(0.84 0.006 80);
+      --accent:        oklch(0.455 0.155 30);
+
+      --fg-soft: color-mix(in oklch, var(--fg) 4.5%, transparent);
+
+      --font-display: 'Iowan Old Style', 'Charter', 'Songti SC', 'Noto Serif CJK SC', 'Source Han Serif SC', 'SimSun', Georgia, serif;
+      --font-body:    'PingFang SC', 'Source Han Sans SC', 'Noto Sans CJK SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+      --font-mono:    'JetBrains Mono', 'SFMono-Regular', 'Cascadia Mono', Menlo, Consolas, monospace;
+
+      --radius:    14px;
+      --radius-sm: 9px;
+      --gutter:    clamp(20px, 2vw, 40px);
+      --page-max:  1500px;
+      --sidebar:   300px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; color-scheme: light; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--font-body);
+      font-size: 15px;
+      line-height: 1.7;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+    }
+    img, svg { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    p { text-wrap: pretty; }
+    h1, h2, h3 { text-wrap: balance; margin: 0; }
+
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+    ::selection { background: var(--accent); color: var(--surface); }
+    section[id] { scroll-margin-top: 88px; }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.02em;
+    }
+
+    /* ── top bar ─────────────────────────────────────────────────── */
+    .topbar {
+      position: sticky; top: 0; z-index: 20;
+      background: color-mix(in oklch, var(--bg) 86%, transparent);
+      backdrop-filter: saturate(1.2) blur(14px);
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .topbar.is-scrolled {
+      background: color-mix(in oklch, var(--bg) 94%, transparent);
+      border-bottom-color: var(--border);
+    }
+    .topbar-inner {
+      max-width: var(--page-max); width: 100%; margin-inline: auto;
+      padding: 0 var(--gutter);
+      height: 60px;
+      display: flex; align-items: center; justify-content: space-between; gap: 24px;
+    }
+    .brand { display: flex; align-items: baseline; gap: 10px; }
+    .brand-cn { font-family: var(--font-display); font-size: 19px; letter-spacing: 0.04em; }
+    .brand-en { font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.24em; color: var(--muted); }
+    .brand-rule { width: 16px; height: 1px; background: var(--border-strong); align-self: center; }
+
+    .topnav { display: flex; align-items: center; gap: 4px; }
+    .topnav a {
+      position: relative;
+      padding: 7px 11px;
+      font-size: 13.5px;
+      color: var(--muted);
+      border-radius: 6px;
+      transition: color 0.16s ease, background 0.16s ease;
+    }
+    .topnav a:hover { color: var(--fg); background: var(--fg-soft); }
+    .topnav a.is-active,
+    body:not(:has(#publications:target)) .topnav a[data-view-link="home"],
+    body:has(#publications:target) .topnav a[data-view-link="publications"] { color: var(--fg); }
+    .topnav a.is-active::after,
+    body:not(:has(#publications:target)) .topnav a[data-view-link="home"]::after,
+    body:has(#publications:target) .topnav a[data-view-link="publications"]::after {
+      content: ''; position: absolute; left: 11px; right: 11px; bottom: 1px;
+      height: 2px; background: var(--accent);
+    }
+    .topnav .external { color: var(--fg); }
+
+    /* ── page shell ──────────────────────────────────────────────── */
+    .page {
+      max-width: var(--page-max); width: 100%; margin-inline: auto;
+      padding: 38px var(--gutter) 60px;
+      display: grid;
+      grid-template-columns: var(--sidebar) minmax(0, 1fr);
+      gap: 40px;
+      align-items: start;
+    }
+    .page-publications { grid-template-columns: minmax(0, 1fr); }
+    .page.page-publications { display: none; }
+    body:has(#publications:target) #home { display: none; }
+    body:has(#publications:target) #publications.page { display: grid; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    /* ── sidebar ─────────────────────────────────────────────────── */
+    .sidebar { display: flex; flex-direction: column; gap: 18px; }
+
+    .profile { padding: 15px 15px 18px; }
+    .portrait {
+      position: relative;
+      aspect-ratio: 1 / 1.1;
+      background: var(--surface-2);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+    }
+    .portrait img {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      object-position: center center;
+    }
+
+    .profile-id { padding: 19px 4px 0; }
+    .profile-id h1 {
+      font-family: var(--font-display);
+      font-size: 25px; line-height: 1.2; letter-spacing: 0.02em;
+      font-weight: 600;
+    }
+    .profile-role { margin: 7px 0 0; font-size: 13.5px; color: var(--muted); line-height: 1.6; }
+    .profile-tags {
+      list-style: none; margin: 13px 0 0; padding: 0;
+      display: flex; flex-wrap: wrap; gap: 6px;
+    }
+    .profile-tags li {
+      font-family: var(--font-mono); font-size: 9.5px; letter-spacing: 0.06em;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px 9px;
+      white-space: nowrap;
+    }
+
+    .profile-links { margin-top: 17px; border-top: 1px solid var(--border); }
+    .profile-link {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 10px 2px;
+      font-size: 13.5px;
+      border-bottom: 1px solid var(--border);
+      transition: padding 0.16s ease, color 0.16s ease;
+    }
+    .profile-link:last-child { border-bottom: 0; padding-bottom: 4px; }
+    .profile-link .arrow { font-family: var(--font-mono); font-size: 12px; color: var(--muted); transition: transform 0.16s ease, color 0.16s ease; }
+    .profile-link:hover { color: var(--fg); padding-left: 7px; }
+    .profile-link:hover .arrow { color: var(--fg); transform: translateX(2px); }
+    .profile-mail { min-width: 0; overflow-wrap: anywhere; font-size: 12.5px; line-height: 1.45; letter-spacing: 0.01em; }
+    .profile-note { margin: 13px 0 0; font-family: var(--font-mono); font-size: 9.5px; letter-spacing: 0.06em; color: var(--muted); padding: 0 2px; }
+
+    /* ── interests card ──────────────────────────────────────────── */
+    .interests { flex: 1; display: flex; flex-direction: column; padding: 22px 22px 18px; }
+    .card-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+    .card-head h2 { font-size: 16px; font-weight: 600; letter-spacing: 0.01em; }
+    .card-head .mono { font-size: 9px; letter-spacing: 0.16em; color: var(--muted); text-transform: uppercase; }
+
+    .int-list {
+      list-style: none; margin: 15px 0 0; padding: 0;
+      flex: 1;
+      display: flex; flex-direction: column;
+      border-top: 1px solid var(--border);
+    }
+    .int-list li {
+      flex: 1;
+      display: grid; grid-template-columns: 26px minmax(0, 1fr);
+      align-items: center;
+      gap: 10px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .int-num { font-family: var(--font-mono); font-size: 9.5px; letter-spacing: 0.06em; color: var(--muted); padding-top: 3px; }
+    .int-list h3 { font-size: 13.5px; font-weight: 600; line-height: 1.5; margin: 0 0 4px; }
+    .int-list p { margin: 0; font-size: 12.5px; line-height: 1.7; color: var(--muted); }
+
+    /* ── main panel ──────────────────────────────────────────────── */
+    .panel { display: flex; flex-direction: column; overflow: hidden; }
+    .block { padding: 34px 38px; }
+    .block + .block { border-top: 1px solid var(--border); }
+    .block-head {
+      display: flex; align-items: baseline; justify-content: space-between; gap: 16px;
+      margin-bottom: 18px;
+    }
+    .block-head h2 { font-size: 19px; font-weight: 600; letter-spacing: 0.01em; line-height: 1.3; }
+    .block-index { font-family: var(--font-mono); font-size: 9.5px; letter-spacing: 0.14em; color: var(--muted); text-transform: uppercase; }
+
+    .about-lead {
+      margin: 0 0 14px;
+      font-family: var(--font-display);
+      font-size: 25px; font-weight: 600; line-height: 1.45; letter-spacing: 0.01em;
+      max-width: 24em;
+      text-wrap: balance;
+    }
+    .about-copy { margin: 0; font-size: 14.5px; line-height: 1.95; color: var(--muted); max-width: 66ch; }
+    .about-copy + .about-copy { margin-top: 10px; }
+    .about-copy a { color: var(--fg); border-bottom: 1px solid var(--border-strong); }
+    .about-copy a:hover { border-bottom-color: var(--fg); }
+    .about-bio { margin: 0; max-width: none; font-size: 16px; line-height: 1.8; color: var(--fg); }
+    .about-bio .mark { color: oklch(0.46 0.16 255); font-weight: 700; }
+    .about-bio a { color: var(--accent); border-bottom: 1px solid color-mix(in oklch, var(--accent) 35%, transparent); }
+    .about-bio a:hover { border-bottom-color: var(--accent); }
+
+    .path-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      column-gap: 48px;
+      align-items: start;
+    }
+    .path-split .record li { grid-template-columns: 96px minmax(0, 1fr); gap: 12px; }
+    .path-split > .path-col + .path-col { position: relative; }
+    .path-split > .path-col + .path-col::before {
+      content: "";
+      position: absolute;
+      left: -24px; top: 0; bottom: 0;
+      width: 1px;
+      background: var(--border);
+    }
+
+    /* publications */
+    .pub-list { display: grid; }
+    .pub {
+      display: grid;
+      grid-template-columns: 88px minmax(0, 1fr) auto;
+      gap: 6px 22px;
+      align-items: start;
+      padding: 20px 10px;
+      margin-inline: -10px;
+      border-top: 1px solid var(--border);
+      transition: background 0.16s ease;
+    }
+    .pub:first-child { border-top: 0; padding-top: 4px; }
+    .pub:last-child { padding-bottom: 4px; }
+    .pub:hover { background: var(--fg-soft); }
+    .pub:hover .pub-title { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+    .pub-authors { margin: 4px 0 0; font-size: 13px; line-height: 1.65; color: var(--muted); }
+    .pub-authors strong { color: var(--fg); font-weight: 700; }
+    .pub-links { display: flex; gap: 14px; align-self: start; padding-top: 3px; }
+    .venue {
+      font-family: var(--font-mono); font-size: 10px; line-height: 1.6;
+      letter-spacing: 0.08em; color: var(--muted);
+      text-transform: uppercase; padding-top: 3px;
+    }
+    .venue strong { display: block; color: var(--fg); font-weight: 600; font-size: 11.5px; letter-spacing: 0.05em; }
+    .pub-title { font-size: 16px; font-weight: 600; line-height: 1.5; margin: 0 0 5px; letter-spacing: 0.002em; }
+    .pub-desc { margin: 0; font-size: 13px; line-height: 1.7; color: var(--muted); max-width: 62ch; }
+    .rank { color: var(--accent); font-weight: 700; white-space: nowrap; }
+    .pub-link {
+      align-self: start; padding-top: 3px;
+      font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.04em;
+      color: var(--muted); white-space: nowrap;
+      border-bottom: 1px solid transparent;
+      transition: color 0.16s ease;
+    }
+    .pub:hover .pub-link { color: var(--fg); }
+
+    /* news */
+    .news { list-style: none; margin: 0; padding: 0; }
+    .news li {
+      display: grid; grid-template-columns: 76px minmax(0, 1fr);
+      gap: 18px; padding: 13px 0;
+      border-top: 1px solid var(--border);
+    }
+    .news li:first-child { border-top: 0; padding-top: 2px; }
+    .news li:last-child { padding-bottom: 2px; }
+    .news-date { font-family: var(--font-mono); font-size: 12px; font-weight: 600; line-height: 1.7; color: var(--fg); letter-spacing: 0.04em; padding-top: 2px; }
+    .news-items { display: flex; flex-direction: column; gap: 10px; }
+    .news-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      column-gap: 18px;
+      align-items: baseline;
+    }
+    .news-day {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1.75;
+      color: var(--muted);
+      text-align: right;
+      white-space: nowrap;
+      min-width: 4.6em;
+    }
+    .news-text { margin: 0; font-size: 14px; line-height: 1.75; }
+    .news-text strong { font-weight: 600; }
+    .news-text .mono { font-size: 12px; }
+    .news-text a { border-bottom: 1px solid var(--border-strong); }
+    .news-text a:hover { border-bottom-color: var(--fg); }
+    .tag {
+      display: inline-block; margin-left: 7px; padding: 0 6px;
+      font-family: var(--font-mono); font-size: 9px; line-height: 1.7;
+      letter-spacing: 0.08em; color: var(--muted);
+      border: 1px solid var(--border-strong); border-radius: 999px;
+      vertical-align: 1px;
+    }
+
+    /* education and awards */
+    .record { list-style: none; margin: 0; padding: 0; }
+    .record li {
+      display: grid; grid-template-columns: 92px minmax(0, 1fr);
+      gap: 18px; padding: 14px 0;
+      border-top: 1px solid var(--border);
+    }
+    .record li:first-child { border-top: 0; padding-top: 2px; }
+    .record li:last-child { padding-bottom: 2px; }
+    .record-when {
+      font-family: var(--font-mono); font-size: 11px; line-height: 1.7;
+      color: var(--muted); padding-top: 3px;
+    }
+    .record-title { margin: 0; font-size: 14.5px; font-weight: 600; line-height: 1.55; }
+    .record-meta { margin: 3px 0 0; font-size: 13px; line-height: 1.65; color: var(--muted); }
+
+    /* ── footer ──────────────────────────────────────────────────── */
+    .pagefoot {
+      max-width: var(--page-max); width: 100%; margin-inline: auto;
+      padding: 0 var(--gutter) 44px;
+      display: flex; align-items: baseline; justify-content: space-between; gap: 20px;
+      font-size: 11.5px; color: var(--muted);
+    }
+    .pagefoot .mono { font-size: 9.5px; letter-spacing: 0.08em; }
+    .pagefoot a { border-bottom: 1px solid transparent; padding-bottom: 1px; }
+    .pagefoot a:hover { color: var(--fg); border-bottom-color: var(--border-strong); }
+
+    .skip {
+      position: absolute; left: -9999px; top: 0; z-index: 50;
+      background: var(--fg); color: var(--bg);
+      padding: 10px 16px; font-size: 14px; border-radius: 0 0 var(--radius-sm) 0;
+    }
+    .skip:focus { left: 0; }
+
+    /* ── responsive ──────────────────────────────────────────────── */
+    @media (max-width: 1000px) {
+      :root { --sidebar: 272px; }
+      .page { gap: 28px; }
+      .block { padding: 30px 30px; }
+    }
+
+    @media (max-width: 900px) {
+      .page { grid-template-columns: 1fr; gap: 18px; padding-top: 26px; }
+      .sidebar { display: block; }
+      .profile {
+        display: grid;
+        grid-template-columns: 172px minmax(0, 1fr);
+        column-gap: 24px;
+        align-items: start;
+        padding: 16px;
+      }
+      .portrait { aspect-ratio: 1 / 1.1; align-self: start; grid-row: 1 / span 3; }
+      .profile-id { padding-top: 4px; }
+      .profile-links { margin-top: 12px; border-top: 0; }
+      .profile-link:last-child { border-bottom: 1px solid var(--border); }
+      .profile-note { margin-top: 10px; }
+      .interests { margin-top: 16px; flex: none; }
+      .int-list { flex: none; display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 20px; }
+      .int-list li { display: grid; grid-template-columns: 22px minmax(0, 1fr); align-items: start; padding: 14px 0; border-bottom: 0; }
+      .int-list li + li { border-left: 1px solid var(--border); padding-left: 20px; }
+    }
+
+    @media (max-width: 720px) {
+      :root { --gutter: 18px; }
+      .topbar-inner { height: 54px; gap: 12px; }
+      .brand-en, .brand-rule { display: none; }
+      .topnav { gap: 0; }
+      .topnav a { padding: 6px 7px; font-size: 13px; }
+      .page { padding: 16px var(--gutter) 34px; gap: 16px; }
+      .profile { grid-template-columns: 108px minmax(0, 1fr); column-gap: 16px; padding: 14px; }
+      .profile-id h1 { font-size: 21px; }
+      .profile-role { font-size: 12.5px; margin-top: 4px; }
+      .profile-tags { margin-top: 9px; }
+      .profile-tags li { font-size: 9px; padding: 2px 7px; }
+      .profile-links { margin-top: 10px; }
+      .profile-link { padding: 8px 2px; font-size: 12.5px; }
+      .profile-link .arrow { display: none; }
+      .profile-link:hover { padding-left: 2px; }
+      .profile-note { display: none; }
+      .interests { padding: 20px 20px 16px; }
+      .int-list { display: block; }
+      .int-list li { display: grid; padding: 13px 0; border-bottom: 1px solid var(--border); }
+      .int-list li + li { border-left: 0; padding-left: 0; }
+      .int-list li:last-child { border-bottom: 0; }
+      .block { padding: 26px 22px; }
+      .block-head { margin-bottom: 14px; }
+      .block-head h2 { font-size: 18px; }
+      .about-lead { font-size: 21px; max-width: none; }
+      .pub { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 14px; padding: 17px 4px; margin-inline: -4px; }
+      .venue { grid-column: 1 / -1; padding-top: 0; }
+      .venue strong { display: inline; margin-right: 6px; }
+      .pub-link { padding-top: 2px; }
+      .pub-title { font-size: 15px; }
+      .pub-desc { font-size: 12.5px; }
+      .news li { grid-template-columns: 58px minmax(0, 1fr); gap: 12px; }
+      .news-date { font-size: 10.5px; }
+      .path-split { grid-template-columns: 1fr; column-gap: 0; }
+      .path-split > .path-col + .path-col { margin-top: 22px; padding-top: 22px; border-top: 1px solid var(--border); }
+      .path-split > .path-col + .path-col::before { display: none; }
+      .record li { grid-template-columns: 96px minmax(0, 1fr); gap: 12px; }
+      .record-when { font-size: 10.5px; }
+      .record-title { font-size: 14px; }
+      .record-meta { font-size: 12.5px; }
+      .news-text { font-size: 13.5px; }
+      .news-row { column-gap: 12px; }
+      .news-day { font-size: 11px; min-width: 4.2em; }
+      .pagefoot { flex-direction: column; gap: 6px; padding-bottom: 30px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+
+  <header class="topbar" id="topbar" data-od-id="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#home" aria-label="Zhe Luo, back to home">
+        <span class="brand-cn">Zhe Luo</span>
+        <span class="brand-rule" aria-hidden="true"></span>
+        <span class="brand-en">LUO ZHE</span>
+      </a>
+      <nav class="topnav" aria-label="Main">
+        <a href="#home" data-view-link="home">Home</a>
+        <a href="#publications" data-view-link="publications">Publications</a>
+        <a class="external" href="https://github.com/12sakura" target="_blank" rel="noopener">GitHub ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="page" id="home">
+    <aside class="sidebar" data-od-id="sidebar">
+      <section class="card profile" aria-label="Profile">
+        <div class="portrait">
+          <img src="portrait.png" alt="Portrait of Zhe Luo" width="540" height="594">
+        </div>
+
+        <div class="profile-id">
+          <h1>Zhe Luo</h1>
+          <p class="profile-role">Ph.D. Student, Sun Yat-sen University<br>AI-Generated Text Detection</p>
+          <ul class="profile-tags" aria-label="Keywords">
+            <li>ACM MM</li>
+            <li>TFS</li>
+            <li>EAAI</li>
+            <li>DCN</li>
+          </ul>
+        </div>
+
+        <nav class="profile-links" aria-label="Links">
+          <a class="profile-link" href="mailto:luozh97@mail2.sysu.edu.cn">
+            <span class="profile-mail">luozh97@mail2.sysu.edu.cn</span><span class="arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="profile-link" href="https://github.com/12sakura" target="_blank" rel="noopener">
+            <span>GitHub</span><span class="arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="profile-link" href="#publications">
+            <span>Publications</span><span class="arrow" aria-hidden="true">↓</span>
+          </a>
+        </nav>
+        <p class="profile-note">Updated · Dec 2026</p>
+      </section>
+
+      <section class="card interests" id="focus" aria-labelledby="focus-title" data-od-id="focus">
+        <div class="card-head">
+          <h2 id="focus-title">Research</h2>
+          <span class="mono">Focus</span>
+        </div>
+        <ol class="int-list">
+          <li>
+            <span class="int-num">01</span>
+            <div>
+              <h3>AI-Generated Text Detection</h3>
+              <p>Current Ph.D. research.</p>
+            </div>
+          </li>
+          <li>
+            <span class="int-num">02</span>
+            <div>
+              <h3>Action Recognition</h3>
+              <p>Computer vision topic from my master's study.</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+    </aside>
+
+    <main class="card panel" id="content">
+      <section class="block" id="about" data-od-id="about">
+        <div class="block-head">
+          <h2>About</h2>
+          <span class="block-index">01 / About</span>
+        </div>
+        <p class="about-bio">Hi, my name is Zhe Luo, welcome to my homepage. I received my bachelor's degree in Computer Science and Technology from the School of Mathematics and Computer Science, Guangxi Science &amp; Technology Normal University, China in 2022. I received my <span class="mark">master's degree</span> in Artificial Intelligence from the School of Information Science and Engineering, Hunan Normal University, Changsha, China in 2025, where I was advised by <span class="mark">Prof. Shuai Liu</span> and my research focused on computer vision and action recognition. Currently, I am a <span class="mark">Ph.D.</span> student in Computer Science and Technology at the School of Computer Science and Engineering, Sun Yat-sen University, Guangzhou, China, where I am fortunate to be advised by <span class="mark">Prof. Di Wu</span> in the Netlab group. My research interest mainly focuses on AI-generated text detection. Welcome to reach out to me for communication and cooperation!</p>
+      </section>
+
+      <section class="block" id="path" data-od-id="path">
+        <div class="path-split">
+        <div class="path-col">
+        <div class="block-head">
+          <h2>Education</h2>
+          <span class="block-index">02 / Education</span>
+        </div>
+        <ol class="record">
+          <li>
+            <span class="record-when">2025–Present</span>
+            <div>
+              <p class="record-title">Sun Yat-sen University<span class="tag">Ph.D.</span></p>
+              <p class="record-meta">School of Computer Science and Engineering · Computer Science and Technology</p>
+            </div>
+          </li>
+          <li>
+            <span class="record-when">2022–2025</span>
+            <div>
+              <p class="record-title">Hunan Normal University<span class="tag">M.S.</span></p>
+              <p class="record-meta">School of Information Science and Engineering · Artificial Intelligence</p>
+            </div>
+          </li>
+          <li>
+            <span class="record-when">2018–2022</span>
+            <div>
+              <p class="record-title">Guangxi Science &amp; Technology Normal University<span class="tag">B.S.</span></p>
+              <p class="record-meta">School of Mathematics and Computer Science · Computer Science and Technology</p>
+            </div>
+          </li>
+        </ol>
+        </div>
+
+        <div class="path-col">
+        <div class="block-head">
+          <h2>Awards</h2>
+          <span class="block-index">03 / Awards</span>
+        </div>
+        <ul class="record">
+          <li>
+            <span class="record-when">2025–2027</span>
+            <p class="record-title">Second-Class Scholarship, Sun Yat-sen University</p>
+          </li>
+          <li>
+            <span class="record-when">2025</span>
+            <p class="record-title">Outstanding Graduate of Hunan Province</p>
+          </li>
+          <li>
+            <span class="record-when">2023–2025</span>
+            <p class="record-title">Outstanding Graduate Student</p>
+          </li>
+          <li>
+            <span class="record-when">2024</span>
+            <p class="record-title">National Scholarship</p>
+          </li>
+          <li>
+            <span class="record-when">2023–2024</span>
+            <p class="record-title">First-Class Scholarship, Hunan Normal University</p>
+          </li>
+        </ul>
+        </div>
+        </div>
+      </section>
+
+      <section class="block" id="news" data-od-id="news">
+        <div class="block-head">
+          <h2>News</h2>
+          <span class="block-index">04 / News</span>
+        </div>
+        <ul class="news">
+          <li>
+            <span class="news-date">2026</span>
+            <div class="news-items">
+              <div class="news-row">
+                <p class="news-text"><strong>SSDP</strong> was accepted by AAAI 2027.<span class="tag">New</span></p>
+                <span class="news-day">Dec 2</span>
+              </div>
+              <div class="news-row">
+                <p class="news-text"><strong>Pose estimation</strong> paper published in Digital Communications and Networks.</p>
+                <span class="news-day">Sep 24</span>
+              </div>
+            </div>
+          </li>
+          <li>
+            <span class="news-date">2024</span>
+            <div class="news-items">
+              <div class="news-row">
+                <p class="news-text"><strong>Cefdet</strong> published at ACM Multimedia. Code is available.</p>
+                <span class="news-day">Oct 28</span>
+              </div>
+              <div class="news-row">
+                <p class="news-text"><strong>Fcdnet</strong> published in IEEE Transactions on Fuzzy Systems.</p>
+                <span class="news-day">May 31</span>
+              </div>
+              <div class="news-row">
+                <p class="news-text"><strong>Background bias</strong> paper published in Engineering Applications of Artificial Intelligence.</p>
+                <span class="news-day">Mar 13</span>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </section>
+    </main>
+  </div>
+
+  <div class="page page-publications" id="publications">
+    <main class="card panel">
+      <section class="block" id="papers" data-od-id="papers">
+        <div class="block-head">
+          <h2>Publications</h2>
+          <span class="block-index">Papers</span>
+        </div>
+        <div class="pub-list">
+          <article class="pub">
+            <span class="venue"><strong>DCN</strong>2026</span>
+            <div>
+              <h3 class="pub-title">Spatiotemporal Correlation Based Self-Adaptive Pose Estimation in Complex Scenes</h3>
+              <p class="pub-authors">Weina Fu, <strong>Zhe Luo</strong>, Shuai Liu, Jaime Lloret, Victor Hugo C. de Albuquerque, Abdul Khader Jilani Saudagar, Khan Muhammad</p>
+              <p class="pub-desc">Digital Communications and Networks, 2026, 12(6): 1003–1016. <span class="rank">SCI Q2</span>.</p>
+            </div>
+            <span class="pub-links">
+              <a class="pub-link" href="https://doi.org/10.1016/j.dcan.2024.03.007" target="_blank" rel="noopener">Paper ↗</a>
+            </span>
+          </article>
+
+          <article class="pub">
+            <span class="venue"><strong>TFS</strong>2025</span>
+            <div>
+              <h3 class="pub-title">Fcdnet: Fuzzy Cognition-Based Dynamic Fusion Network for Multimodal Sentiment Analysis</h3>
+              <p class="pub-authors">Shuai Liu, <strong>Zhe Luo</strong>, Weina Fu</p>
+              <p class="pub-desc">IEEE Transactions on Fuzzy Systems, 2025, 33(1): 3–14. <span class="rank">SCI Q1</span>. <span class="rank">CCF B</span>.</p>
+            </div>
+            <span class="pub-links">
+              <a class="pub-link" href="https://doi.org/10.1109/TFUZZ.2024.3407739" target="_blank" rel="noopener">Paper ↗</a>
+            </span>
+          </article>
+
+          <article class="pub">
+            <span class="venue"><strong>MM</strong>2024</span>
+            <div>
+              <h3 class="pub-title">Cefdet: Cognitive Effectiveness Network Based on Fuzzy Inference for Action Detection</h3>
+              <p class="pub-authors"><strong>Zhe Luo</strong>, Weina Fu, Shuai Liu, Saeed Anwar, Muhammad Saqib, Sambit Bakshi, Khan Muhammad</p>
+              <p class="pub-desc">ACM International Conference on Multimedia, 2024, Melbourne, pp. 7985–7994. <span class="rank">CCF A</span> conference.</p>
+            </div>
+            <span class="pub-links">
+              <a class="pub-link" href="https://doi.org/10.1145/3664647.3681226" target="_blank" rel="noopener">Paper ↗</a>
+              <a class="pub-link" href="https://github.com/12sakura/Cefdet" target="_blank" rel="noopener">Code ↗</a>
+            </span>
+          </article>
+
+          <article class="pub">
+            <span class="venue"><strong>EAAI</strong>2024</span>
+            <div>
+              <h3 class="pub-title">Solution of Wide and Micro Background Bias in Contrastive Action Representation Learning</h3>
+              <p class="pub-authors">Shuai Liu, <strong>Zhe Luo</strong>, Yating Li, Yunhe Wang, Weina Fu, Weiping Ding</p>
+              <p class="pub-desc">Engineering Applications of Artificial Intelligence, 2024, 133: 108244. <span class="rank">SCI Q1</span>. <span class="rank">CCF C</span>.</p>
+            </div>
+            <span class="pub-links">
+              <a class="pub-link" href="https://doi.org/10.1016/j.engappai.2024.108244" target="_blank" rel="noopener">Paper ↗</a>
+            </span>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="pagefoot" data-od-id="footer">
+    <span>© 2026 Zhe Luo · All rights reserved</span>
+    <span class="mono">AI TEXT DETECTION · <a href="#topbar">Back to top ↑</a></span>
+  </footer>
+
+  <script>
+    (function () {
+      var bar = document.getElementById('topbar');
+
+      function onScroll() {
+        bar.classList.toggle('is-scrolled', window.scrollY > 8);
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+    })();
+  </script>
+</body>
+</html>
