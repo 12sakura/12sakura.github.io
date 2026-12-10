@@ -14,8 +14,8 @@
 | About | 一段英文自我介绍。硕士（master's degree）、博士（Ph.D.）、两位导师 Prof. Shuai Liu 和 Prof. Di Wu 用蓝色加粗。导师写在对应学校那一句里。末尾的 reach out 是普通文字，不打开邮箱 |
 | Education | 博士：Sun Yat-sen University，Computer Science and Technology（2025–Present）；硕士：Hunan Normal University，Artificial Intelligence（2022–2025）；本科：Guangxi Science & Technology Normal University，Computer Science and Technology（2018–2022）。教育经历里不写研究方向 |
 | Awards | Second-Class Scholarship, Sun Yat-sen University（2025–2027）、Outstanding Graduate of Hunan Province（2025）、Outstanding Graduate Student（2023–2025，含 2023–2024 与 2024–2025 两段）、National Scholarship（2024）、First-Class Scholarship, Hunan Normal University（2023–2024） |
-| Publications | 四篇已发表论文，按时间从新到旧：姿态估计（Digital Communications and Networks，2026，SCI Q2）、Fcdnet（IEEE TFS，2025，SCI Q1，CCF B）、Cefdet（ACM MM 2024，CCF A）、背景偏差（EAAI，2024，SCI Q1，CCF C）。SCI 和 CCF 用页面的强调色加粗。没有的分区不写。作者里的 Zhe Luo 加粗。论文链接写的是 Paper，Cefdet 另有 Code |
-| News | 按年份分组。每条动态的月和日在最右边右对齐，月份用英文缩写。2026：Dec 2 SSDP 被 AAAI 2027 接收，Sep 24 姿态估计论文；2024：Oct 28 Cefdet，May 31 Fcdnet，Mar 13 背景偏差论文 |
+| Publications | 五篇论文，按时间从新到旧：CSDF（AAAI 2027，CCF A，论文链到 arXiv，另有 Code）、姿态估计（Digital Communications and Networks，2026，SCI Q2）、Fcdnet（IEEE TFS，2025，SCI Q1，CCF B）、Cefdet（ACM MM 2024，CCF A）、背景偏差（EAAI，2024，SCI Q1，CCF C）。SCI 和 CCF 用页面的强调色加粗。没有的分区不写。作者里的 Zhe Luo 加粗。论文链接写的是 Paper，CSDF 和 Cefdet 另有 Code |
+| News | 按年份分组。每条动态的月和日在最右边右对齐，月份用英文缩写。2026：Dec 10 CSDF 代码开源，Dec 2 CSDF 被 AAAI 2027 接收，Sep 24 姿态估计论文；2024：Oct 28 Cefdet，May 31 Fcdnet，Mar 13 背景偏差论文 |
 | 页脚 | 英文版权和 Back to top |
 
 ## 文件说明
@@ -101,7 +101,7 @@ git push
 
 ## 可能的问题和改进
 
-- 每篇论文都有 Paper 链接，打开 DOI 页面。只有 Cefdet 另外有 Code 链接。
+- 每篇论文都有 Paper 链接。CSDF 打开 arXiv，其余打开 DOI 页面。CSDF 和 Cefdet 另外有 Code 链接。
 - 动态按年份分成 2026 和 2024，每条写到月和日。以后有新动态，加到对应年份下面，并写上具体日期；如果是新的一年，就在最上面再加一组。
 - 整页样式都写在 `index.html` 里，方便一个人维护、也方便整站上传。内容变多以后，再把样式拆出去也不迟。
 - 页面是浅色固定主题，没有夜间模式。这是为了和参考稿保持一致。
